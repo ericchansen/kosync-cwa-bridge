@@ -1,0 +1,33 @@
+# kosync.rocks credentials — the account your KOReader devices use
+kosync_rocks:
+  url: https://sync.koreader.rocks
+  username: your_kosync_rocks_username
+  # MD5 hash of your kosync.rocks password. Compute with:
+  #   echo -n 'yourpassword' | md5sum
+  # or in PowerShell:
+  #   [System.BitConverter]::ToString([System.Security.Cryptography.MD5]::Create().ComputeHash([System.Text.Encoding]::UTF8.GetBytes('yourpassword'))).Replace('-','').ToLower()
+  password_md5: 0123456789abcdef0123456789abcdef
+
+# Your Calibre-Web-Automated (or NextGen) instance
+cwa:
+  url: http://localhost:8083
+  username: admin
+  # Cleartext password. Use a CWA app password if you can (revocable);
+  # otherwise your main account password works.
+  password: ${CWA_PASSWORD}
+
+# Path to CWA's metadata.db (Calibre library DB).
+# In Docker this is whatever you mount /calibre-library to.
+metadata_db_path: /calibre-library/metadata.db
+
+# Bridge's local cache (stores "what we last pushed" so we don't spam CWA)
+cache_db_path: /data/bridge_cache.db
+
+# How often to poll kosync.rocks for new progress (seconds)
+poll_interval_seconds: 300
+
+# Delay between per-book requests during a poll cycle (be polite to kosync.rocks)
+request_delay_seconds: 0.2
+
+# Log level: DEBUG, INFO, WARNING, ERROR
+log_level: INFO

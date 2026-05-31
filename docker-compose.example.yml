@@ -1,0 +1,32 @@
+# Example: stand kosync-cwa-bridge alongside Calibre-Web-Automated.
+#
+# Adjust volume paths to match your setup. The bridge needs:
+#   - READ access to CWA's /calibre-library/metadata.db
+#   - WRITE access to its own /data (for the progress cache)
+#   - The config.yml file mounted to /config/config.yml
+#
+# Run:  docker compose up -d
+# Logs: docker compose logs -f kosync-cwa-bridge
+
+services:
+  kosync-cwa-bridge:
+    image: ghcr.io/<your-github-username>/kosync-cwa-bridge:latest
+    # Or build from source:
+    # build: .
+    container_name: kosync-cwa-bridge
+    restart: unless-stopped
+    environment:
+      # Anything referenced in config.yml as ${VAR_NAME} must be set here
+      CWA_PASSWORD: ${CWA_PASSWORD:?CWA_PASSWORD env var is required}
+    volumes:
+      - ./config.yml:/config/config.yml:ro
+      # READ-ONLY mount of CWA's Calibre library
+      - /path/to/your/calibre-library:/calibre-library:ro
+      # WRITABLE volume for the bridge's cache
+      - bridge-data:/data
+    # Optional: depend on CWA if it's in the same compose stack
+    # depends_on:
+    #   - calibre-web-automated
+
+volumes:
+  bridge-data:
